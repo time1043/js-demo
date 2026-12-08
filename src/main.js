@@ -1,33 +1,33 @@
-function getUserPost(callback) {
+async function getUserPost(callback) {
   const data = [
     { user: 'oswin', post: 'js' },
     { user: 'oswin', post: 'react' },
   ]
 
-  return new Promise((resolve) => {
+  await new Promise((resolve) =>
     setTimeout(() => {
       console.log('3. 1s later ...')
       resolve()
-    }, 1000)
-  })
-    .then(() => {
-      console.log('4. ...')
-      return new Promise((resolve) => {
-        setTimeout(() => {
-          console.log('5. 1s later ...')
-          resolve()
-        }, 1000)
-      })
-    })
-    .then(() => {
-      console.log('6. ...')
-      return new Promise((resolve) => {
-        setTimeout(() => {
-          console.log('7. 1s later ...')
-          resolve(data)
-        }, 1000)
-      })
-    })
+    }, 1000),
+  )
+  console.log('4. ...')
+
+  await new Promise((resolve) =>
+    setTimeout(() => {
+      console.log('5. 1s later ...')
+      resolve()
+    }, 1000),
+  )
+  console.log('6. ...')
+
+  await new Promise((resolve) =>
+    setTimeout(() => {
+      console.log('7. 1s later ...')
+      resolve()
+    }, 1000),
+  )
+
+  return data
 }
 
 console.log('1. ...')
