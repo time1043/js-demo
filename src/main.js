@@ -4,26 +4,36 @@ function getUserPost(callback) {
     { user: 'oswin', post: 'react' },
   ]
 
-  console.log('1. ...')
-  setTimeout(() => {
-    console.log('3. 1s later ...')
-
+  return new Promise((resolve) => {
     setTimeout(() => {
-      console.log('5. 1s later ...')
-
-      setTimeout(() => {
-        console.log('7. 1s later ...')
-
-        callback(data)
-      }, 1000)
-      console.log('6. ...')
+      console.log('3. 1s later ...')
+      resolve()
     }, 1000)
-    console.log('4. ...')
-  }, 1000)
-  console.log('2. ...')
+  })
+    .then(() => {
+      console.log('4. ...')
+      return new Promise((resolve) => {
+        setTimeout(() => {
+          console.log('5. 1s later ...')
+          resolve()
+        }, 1000)
+      })
+    })
+    .then(() => {
+      console.log('6. ...')
+      return new Promise((resolve) => {
+        setTimeout(() => {
+          console.log('7. 1s later ...')
+          resolve(data)
+        }, 1000)
+      })
+    })
 }
 
-getUserPost((userPost) => {
+console.log('1. ...')
+console.log('2. ...')
+
+getUserPost().then((userPost) => {
   console.log('8. ...')
   console.log(userPost)
 })
