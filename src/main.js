@@ -33,7 +33,6 @@ async function getUserPost(callback) {
 console.log('1. ...')
 console.log('2. ...')
 
-getUserPost().then((userPost) => {
-  console.log('8. ...')
-  console.log(userPost)
-})
+const userPost = await getUserPost()
+console.log('8. ...')
+console.log(userPost)
