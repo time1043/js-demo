@@ -1,36 +1,28 @@
+import * as fsCallBack from 'node:fs'
+import * as fsPromise from 'node:fs/promises'
+
 /**
- * [Call Stack] <- setTimeout(() => {...})
- * [Call Stack] -> setTimeout(() => {...})
- * [Work Queue] <- () => {...} // callback function
+ * [Call Stack] <- fsCallBack.readFile(..., (error, data) => {...})
+ * [Call Stack] -> fsCallBack.readFile(..., (error, data) => {...})
+ * [Work Queue] <- (error, data) => {...} // callback function
  *
- * [Call Stack] <- resolve()
- * [Call Stack] -> resolve()
- *
- * [Call Stack] <- then(() => {...})
- * [Call Stack] -> then(() => {...})
- * [Microtask Queue] <- () => {...} // promise resolve
- *
- * [Call Stack] <- console.log('Other things')
- * [Call Stack] -> console.log('Other things')
- * [Console] 'Other things'
+ * [Call Stack] <- fsPromise.readFile(..., (error, data) => {...})
+ * [Call Stack] -> fsPromise.readFile(..., (error, data) => {...})
+ * [Work Queue] <- (error, data) => {...} // libuv ⚠️
  * // The sync code has been executed
  *
  * ******************** Event Loop ********************
- * [Microtask Queue] -> () => {...} // promise resolve
- * [Call Stack] <- console.log('Promise')
- * [Call Stack] -> console.log('Promise')
- * [Console] 'Promise'
- *
  * [Work Queue] -> () => {...} // callback function
- * [Call Stack] <- console.log('timeout')
- * [Call Stack] -> console.log('timeout')
- * [Console] 'timeout'
+ * [Work Queue] -> (error, data) => {...} // libuv ⚠️ ???
  */
 
-setTimeout(() => {
-  console.log('3. timeout')
-}, 10)
+fsCallBack.readFile('./data.json', 'utf-8', (error, data) => {
+  console.log('1.? callback')
+  if (error) {
+    console.log(error.message)
+  }
+  console.log(data)
+})
 
-Promise.resolve().then(() => console.log('2. Promise'))
-
-console.log('1. Other things')
+const data = await fsPromise.readFile('./data.json', 'utf-8')
+console.log('2.? \n', data)
